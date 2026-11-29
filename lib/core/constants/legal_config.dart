@@ -35,7 +35,7 @@ abstract final class LegalConfig {
   // Policy Dates & Versions
   static const String effectiveDate = 'November 29, 2026';
   static const String lastUpdatedDate = 'November 29, 2026';
-  static const String privacyPolicyVersion = '2.1';
+  static const String privacyPolicyVersion = '2.2';
   static const String termsVersion = '2.1';
   static const String vpnDisclosureVersion = '2.1';
   static const String acceptableUseVersion = '2.1';

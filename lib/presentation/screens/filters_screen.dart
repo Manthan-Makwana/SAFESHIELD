@@ -54,6 +54,8 @@ class _FiltersScreenState extends ConsumerState<FiltersScreen> {
         state.customRules.where((r) => r.type == CustomRuleType.allow).length;
     final blockCount =
         state.customRules.where((r) => r.type == CustomRuleType.block).length;
+    final blockedAppsCount =
+        state.appBlockRules.where((r) => r.enabled).length;
 
     return Scaffold(
       appBar: AppBar(
@@ -165,6 +167,34 @@ class _FiltersScreenState extends ConsumerState<FiltersScreen> {
                 ),
               ),
             ],
+          ),
+          const SizedBox(height: 12),
+          SectionCard(
+            onTap: () => context.push('/app-blocker'),
+            child: Row(
+              children: [
+                Icon(Icons.apps_outlined, color: cs.primary),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'App Blocker (YouTube, Social & Games)',
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                      Text(
+                        blockedAppsCount == 0
+                            ? 'Block specific installed apps by screen lock + DNS'
+                            : '$blockedAppsCount ${blockedAppsCount == 1 ? "app" : "apps"} actively blocked',
+                        style: Theme.of(context).textTheme.bodyMedium,
+                      ),
+                    ],
+                  ),
+                ),
+                const Icon(Icons.chevron_right),
+              ],
+            ),
           ),
           const SizedBox(height: 12),
           Wrap(

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:safeshield/core/constants/category_catalog.dart';
 import 'package:safeshield/data/database/app_database.dart';
+import 'package:safeshield/domain/models/app_block_rule.dart';
 import 'package:safeshield/domain/models/app_settings.dart';
 import 'package:safeshield/domain/models/filter_category.dart';
 import 'package:safeshield/domain/models/focus_models.dart';
@@ -156,6 +157,27 @@ void main() {
     expect(withConsent.acceptedTermsVersion, '2.1');
     expect(withConsent.acknowledgedPrivacyVersion, '2.1');
     expect(withConsent.acceptedVpnDisclosureVersion, '2.1');
+
+    // Verify v4 app_block_rules migration & persistence
+    await upgraded.upsertAppBlockRule(
+      const AppBlockRule(
+        packageName: 'com.google.android.youtube',
+        appName: 'YouTube',
+        scope: AppBlockScope.always,
+        blockLaunch: true,
+        blockNetwork: true,
+        domains: ['youtube.com', 'googlevideo.com'],
+        enabled: true,
+        createdAtMs: 1700000002000,
+      ),
+    );
+    final appRules = await upgraded.loadAppBlockRules();
+    expect(appRules.length, 1);
+    expect(appRules.first.packageName, 'com.google.android.youtube');
+    expect(appRules.first.domains, ['youtube.com', 'googlevideo.com']);
+
+    await upgraded.deleteAppBlockRule('com.google.android.youtube');
+    expect(await upgraded.loadAppBlockRules(), isEmpty);
 
     await upgraded.close();
   });

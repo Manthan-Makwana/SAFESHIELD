@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:safeshield/core/l10n/app_localizations.dart';
 import 'package:safeshield/presentation/screens/activity_screen.dart';
+import 'package:safeshield/presentation/screens/app_blocker_screen.dart';
 import 'package:safeshield/presentation/screens/app_updates_screen.dart';
 import 'package:safeshield/presentation/screens/blocked_site_screen.dart';
 import 'package:safeshield/presentation/screens/custom_rules_screen.dart';
@@ -61,6 +62,12 @@ GoRouter createSafeShieldRouter({
       GoRoute(
         path: '/app-updates',
         builder: (_, _) => const AppUpdatesScreen(),
+      ),
+      GoRoute(
+        path: '/app-blocker',
+        builder: (_, state) => AppBlockerScreen(
+          initialFilter: state.uri.queryParameters['filter'] ?? 'all',
+        ),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {

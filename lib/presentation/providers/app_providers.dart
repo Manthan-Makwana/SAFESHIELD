@@ -2,11 +2,13 @@ import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:safeshield/core/constants/app_block_catalog.dart';
 import 'package:safeshield/core/constants/category_catalog.dart';
 import 'package:safeshield/core/constants/legal_config.dart';
 import 'package:safeshield/core/utils/domain_validator.dart';
 import 'package:safeshield/data/database/app_database.dart';
 import 'package:safeshield/data/native/vpn_bridge.dart';
+import 'package:safeshield/domain/models/app_block_rule.dart';
 import 'package:safeshield/domain/models/app_settings.dart';
 import 'package:safeshield/domain/models/app_update_models.dart';
 import 'package:safeshield/domain/models/filter_category.dart';
@@ -21,6 +23,9 @@ class AppState {
     this.vpnStatus = const VpnStatus(),
     this.categoryStates = const {},
     this.customRules = const [],
+    this.appBlockRules = const [],
+    this.installedApps = const [],
+    this.appBlockerPermissions = const AppBlockerPermissions(),
     this.focusSession = const ActiveFocusSession(),
     this.focusSchedules = const [],
     this.blocklistMeta = const BlocklistMetaSummary(),
@@ -49,6 +54,9 @@ class AppState {
   final VpnStatus vpnStatus;
   final Map<String, bool> categoryStates;
   final List<CustomRule> customRules;
+  final List<AppBlockRule> appBlockRules;
+  final List<InstalledAppInfo> installedApps;
+  final AppBlockerPermissions appBlockerPermissions;
   final ActiveFocusSession focusSession;
   final List<FocusSchedule> focusSchedules;
   final BlocklistMetaSummary blocklistMeta;
@@ -105,6 +113,9 @@ class AppState {
     VpnStatus? vpnStatus,
     Map<String, bool>? categoryStates,
     List<CustomRule>? customRules,
+    List<AppBlockRule>? appBlockRules,
+    List<InstalledAppInfo>? installedApps,
+    AppBlockerPermissions? appBlockerPermissions,
     ActiveFocusSession? focusSession,
     List<FocusSchedule>? focusSchedules,
     BlocklistMetaSummary? blocklistMeta,
@@ -136,6 +147,9 @@ class AppState {
       vpnStatus: vpnStatus ?? this.vpnStatus,
       categoryStates: categoryStates ?? this.categoryStates,
       customRules: customRules ?? this.customRules,
+      appBlockRules: appBlockRules ?? this.appBlockRules,
+      installedApps: installedApps ?? this.installedApps,
+      appBlockerPermissions: appBlockerPermissions ?? this.appBlockerPermissions,
       focusSession: focusSession ?? this.focusSession,
       focusSchedules: focusSchedules ?? this.focusSchedules,
       blocklistMeta: blocklistMeta ?? this.blocklistMeta,
@@ -205,6 +219,7 @@ class AppController extends Notifier<AppState> {
     final settings = await _db.loadSettings();
     final categories = await _db.loadCategoryStates();
     final rules = await _db.loadCustomRules();
+    final appBlockRules = await _db.loadAppBlockRules();
     final focusSession = await _db.loadFocusSession();
     final focusSchedules = await _db.loadFocusSchedules();
 
@@ -213,6 +228,7 @@ class AppController extends Notifier<AppState> {
       settings: settings,
       categoryStates: categories,
       customRules: rules,
+      appBlockRules: appBlockRules,
       focusSession: _expireFocusIfNeeded(focusSession),
       focusSchedules: focusSchedules,
     );
@@ -227,6 +243,7 @@ class AppController extends Notifier<AppState> {
     Map<String, String>? pendingBlocked;
     String? pendingRoute;
     UpdateInstallSource installSource = const UpdateInstallSource();
+    AppBlockerPermissions appPermissions = const AppBlockerPermissions();
 
     try {
       vpnStatus = await _bridge.getVpnState();
@@ -239,6 +256,7 @@ class AppController extends Notifier<AppState> {
       pendingBlocked = await _bridge.consumePendingBlockedSite();
       pendingRoute = await _bridge.consumePendingOpenRoute();
       installSource = await _bridge.getUpdateInstallSource();
+      appPermissions = await _bridge.getAppBlockerPermissions();
     } catch (_) {
       // Safe fallback in isolated unit/widget test hosts without Android channel
     }
@@ -263,6 +281,7 @@ class AppController extends Notifier<AppState> {
       pendingBlockedCategoryId: pendingBlocked?['categoryId'],
       pendingOpenRoute: pendingRoute,
       updateInstallSource: installSource,
+      appBlockerPermissions: appPermissions,
     );
 
     _listenNativeEvents();
@@ -899,6 +918,63 @@ class AppController extends Notifier<AppState> {
     await _syncRulesToNative();
   }
 
+  // ---------------- App Blocker (Option 1 + Option 2) ----------------
+
+  Future<void> refreshInstalledApps() async {
+    try {
+      final apps = await _bridge.getInstalledApps();
+      state = state.copyWith(installedApps: apps);
+    } catch (_) {}
+  }
+
+  Future<void> refreshAppBlockerPermissions() async {
+    try {
+      final perms = await _bridge.getAppBlockerPermissions();
+      state = state.copyWith(appBlockerPermissions: perms);
+    } catch (_) {}
+  }
+
+  Future<void> openUsageAccessSettings() => _bridge.openUsageAccessSettings();
+
+  Future<void> openOverlayPermissionSettings() =>
+      _bridge.openOverlayPermissionSettings();
+
+  Future<void> saveAppBlockRule(AppBlockRule rule) async {
+    await _db.upsertAppBlockRule(rule);
+    final updated = await _db.loadAppBlockRules();
+    state = state.copyWith(appBlockRules: updated);
+    await _syncRulesToNative();
+  }
+
+  Future<void> deleteAppBlockRule(String packageName) async {
+    await _db.deleteAppBlockRule(packageName);
+    final updated = await _db.loadAppBlockRules();
+    state = state.copyWith(appBlockRules: updated);
+    await _syncRulesToNative();
+  }
+
+  Future<void> quickTogglePresetApp(AppCatalogPreset preset) async {
+    final existingIdx =
+        state.appBlockRules.indexWhere((r) => r.packageName == preset.packageName);
+    if (existingIdx >= 0) {
+      final existing = state.appBlockRules[existingIdx];
+      await saveAppBlockRule(existing.copyWith(enabled: !existing.enabled));
+    } else {
+      await saveAppBlockRule(
+        AppBlockRule(
+          packageName: preset.packageName,
+          appName: preset.appName,
+          scope: AppBlockScope.always,
+          blockLaunch: true,
+          blockNetwork: true,
+          domains: preset.domains,
+          enabled: true,
+          createdAtMs: DateTime.now().millisecondsSinceEpoch,
+        ),
+      );
+    }
+  }
+
   Future<void> _syncRulesToNative() async {
     final enabledCategories = state.categoryStates.entries
         .where((e) => e.value)
@@ -913,6 +989,9 @@ class AppController extends Notifier<AppState> {
         .where((r) => r.type == CustomRuleType.block)
         .map((r) => r.toNativeMap())
         .toList();
+    final existingCustomDomains = {
+      for (final r in state.customRules) r.domain,
+    };
 
     // Merge active manual Focus session AND any active FocusSchedule
     final now = DateTime.now();
@@ -928,6 +1007,30 @@ class AppController extends Notifier<AppState> {
       for (final sched in activeSchedules) ...sched.customDomains,
     };
 
+    // Merge Option 1 DNS network domains from enabled App Blocker rules
+    for (final appRule in state.appBlockRules) {
+      if (!appRule.enabled || !appRule.blockNetwork) continue;
+      final candidateDomains = appRule.domains.isNotEmpty
+          ? appRule.domains
+          : AppBlockCatalog.domainsForPackage(appRule.packageName);
+      for (final raw in candidateDomains) {
+        final norm = DomainValidator.normalize(raw);
+        if (norm == null) continue;
+        if (appRule.scope == AppBlockScope.always) {
+          if (!existingCustomDomains.contains(norm)) {
+            existingCustomDomains.add(norm);
+            blockRules.add({
+              'domain': norm,
+              'includeSubdomains': true,
+              'expiresAtMs': null,
+            });
+          }
+        } else {
+          focusDomains.add(norm);
+        }
+      }
+    }
+
     final focusActive = sessionActive || activeSchedules.isNotEmpty;
     final focusModeName = sessionActive
         ? state.focusSession.preset.title
@@ -938,6 +1041,7 @@ class AppController extends Notifier<AppState> {
         'enabledCategories': enabledCategories,
         'allowRules': allowRules,
         'blockRules': blockRules,
+        'appBlockRules': state.appBlockRules.map((r) => r.toNativeMap()).toList(),
         'focusActive': focusActive,
         'focusModeName': focusModeName,
         'focusCategories': focusCategories.toList(),
@@ -953,6 +1057,8 @@ class AppController extends Notifier<AppState> {
         'customDnsPrimary': state.settings.customDnsPrimary,
         'customDnsSecondary': state.settings.customDnsSecondary,
       });
+      final perms = await _bridge.getAppBlockerPermissions();
+      state = state.copyWith(appBlockerPermissions: perms);
     } catch (_) {
       // Safe no-op in tests without native host
     }

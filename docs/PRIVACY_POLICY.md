@@ -1,8 +1,8 @@
-# SafeShield Privacy Policy (v2.1)
+# SafeShield Privacy Policy (v2.2)
 
 **Effective Date:** November 29, 2026  
 **Last Updated:** November 29, 2026  
-**Document Version:** 2.1
+**Document Version:** 2.2
 
 > **Draft Notice:** Replace `[...]` placeholders with verified developer/company details and have qualified counsel review prior to publication.
 
@@ -104,18 +104,24 @@ Device model and version strings are not sent to any telemetry server. During HT
 
 • USE_BIOMETRIC: Optional biometric authentication (BiometricPrompt) for Strict Mode settings lock.
 
-• RECEIVE_BOOT_COMPLETED: Allows WorkManager to reschedule background blocklist and update checks after device restart.
+• PACKAGE_USAGE_STATS (Optional Usage Access permission): Used strictly on-device only when you configure App Blocker launch locks so SafeShield can detect the currently active foreground app package and lock blocked apps immediately. Foreground package checks run ephemerally in RAM and are never retained as an app-usage log or transmitted externally.
 
-• REQUEST_INSTALL_PACKAGES (Direct APK distribution builds only): Allows launching Android's package installer after SHA-256 and signing-certificate verification when you choose to install an app update from a configured HTTPS manifest. (Removed in Google Play Store builds.)
+• SYSTEM_ALERT_WINDOW (Optional Display Over Other Apps permission): Enables SafeShield to display its lock screen cleanly when a blocked application opens.
+
+• Launcher App Queries (PackageManager MAIN/LAUNCHER): Used strictly locally to populate the App Blocker picker with your installed apps; your app list never leaves your device.
+
+• RECEIVE_BOOT_COMPLETED: Allows WorkManager and App Blocker boot receivers to reschedule background updates and restore active protection after device restart.
+
+• REQUEST_INSTALL_PACKAGES (Direct APK distribution builds only): Allows launching Android's package installer after SHA-256 and signing-certificate verification when you choose to install an app update from the official GitHub HTTPS manifest. (Removed in Google Play Store builds.)
 
 ## 13. Local Data Storage
 All persistent data is stored inside Android's private app sandbox with android:allowBackup="false" and android:fullBackupContent="false":
 
-• safeshield_app.db: User settings, theme/language preferences, category selections, custom rules, Focus sessions/schedules, consent version/timestamp records, and local false-positive reports.
+• safeshield_app.db: User settings, theme/language preferences, category selections, custom domain rules, App Blocker rules (app_block_rules), Focus sessions/schedules, consent version/timestamp records, and local false-positive reports.
 
 • safeshield_native.db: Daily category block counts, optional detailed blocked events, VPN session durations, blocklist metadata, and custom rule mirror.
 
-• SharedPreferences: Runtime filtering snapshot flags (safeshield_native_config), PBKDF2-salted & Keystore-sealed Strict Mode PIN data (safeshield_security_prefs), and updater preferences (safeshield_updater_prefs).
+• SharedPreferences: Runtime filtering snapshot flags (safeshield_native_config), App Blocker launch rules (safeshield_app_blocker_prefs), PBKDF2-salted & Keystore-sealed Strict Mode PIN data (safeshield_security_prefs), and updater preferences (safeshield_updater_prefs).
 
 • Blocklist Snapshots & Update Cache: Gzipped CRC32-verified snapshots (active_blocklist.bin.gz, backup_blocklist.bin.gz) in internal filesDir, and temporary verified APK downloads in cacheDir/updates/.
 
@@ -246,5 +252,5 @@ In accordance with India's Digital Personal Data Protection Act, 2023, DPDP Rule
 • Last Updated Date: November 29, 2026
 
 ## 34. Policy Version
-Document Version: 2.1 (Professional Compliance Draft — Pending Developer Entity Details & Legal Counsel Review).
+Document Version: 2.2 (Professional Compliance Draft — Pending Developer Entity Details & Legal Counsel Review).
 

@@ -13,6 +13,7 @@ import android.provider.Settings
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.view.WindowCompat
+import com.safeshield.safeshield.blocker.AppBlockerEngine
 import com.safeshield.safeshield.data.BlocklistUpdater
 import com.safeshield.safeshield.data.NativeDatabase
 import com.safeshield.safeshield.security.SecurityManager
@@ -63,6 +64,13 @@ class MainActivity : FlutterFragmentActivity() {
             enabled = appUpdateManager.isAutoCheckEnabled()
         )
         captureDeepLink(intent)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        bgExecutor.execute {
+            runCatching { AppBlockerEngine.syncMonitorService(applicationContext) }
+        }
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -151,6 +159,7 @@ class MainActivity : FlutterFragmentActivity() {
                 val config = call.arguments as? Map<String, Any?> ?: emptyMap()
                 bgExecutor.execute {
                     nativeDb.saveRuntimeConfig(config)
+                    AppBlockerEngine.saveAndSyncConfig(applicationContext, config)
                     val state = VpnStateBus.currentState().state
                     if (state == VpnState.PROTECTED || state == VpnState.RECONNECTING) {
                         val intent = Intent(this, SafeShieldVpnService::class.java).apply {
@@ -445,6 +454,36 @@ class MainActivity : FlutterFragmentActivity() {
                 if (url.startsWith("https://") || url.startsWith("market://")) {
                     appUpdateManager.openUrlExternally(url)
                 }
+                result.success(true)
+            }
+
+            "getInstalledApps" -> {
+                bgExecutor.execute {
+                    val apps = AppBlockerEngine.getInstalledLaunchableApps(applicationContext)
+                    runOnUiThread { result.success(apps) }
+                }
+            }
+
+            "getAppBlockerPermissions" -> {
+                val hasUsage = AppBlockerEngine.hasUsageAccess(applicationContext)
+                val hasOverlay = AppBlockerEngine.hasOverlayPermission(applicationContext)
+                val activeCount = AppBlockerEngine.activeLaunchBlockedRules(applicationContext).size
+                result.success(
+                    mapOf(
+                        "hasUsageAccess" to hasUsage,
+                        "hasOverlayPermission" to hasOverlay,
+                        "launchMonitorActive" to (hasUsage && activeCount > 0)
+                    )
+                )
+            }
+
+            "openUsageAccessSettings" -> {
+                AppBlockerEngine.openUsageAccessSettings(this)
+                result.success(true)
+            }
+
+            "openOverlayPermissionSettings" -> {
+                AppBlockerEngine.openOverlayPermissionSettings(this)
                 result.success(true)
             }
 

@@ -19,7 +19,7 @@ void main() {
     expect(LegalTexts.privacyPolicy, contains('10.111.222.2'));
     expect(LegalTexts.privacyPolicy, contains('DPDP'));
     expect(LegalTexts.termsAndConditions, contains('Strict Mode PIN'));
-    expect(LegalConfig.privacyPolicyVersion, '2.1');
+    expect(LegalConfig.privacyPolicyVersion, '2.2');
   });
 
   testWidgets('LegalInfoScreen renders hub, privacy search, terms, and consent view', (tester) async {

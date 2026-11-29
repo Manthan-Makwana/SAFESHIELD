@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/services.dart';
+import 'package:safeshield/domain/models/app_block_rule.dart';
 import 'package:safeshield/domain/models/app_update_models.dart';
 import 'package:safeshield/domain/models/vpn_status.dart';
 
@@ -102,6 +103,10 @@ abstract class VpnBridge {
   Future<bool> canRequestPackageInstalls();
   Future<void> openInstallPermissionSettings();
   Future<void> openExternalUrl(String url);
+  Future<List<InstalledAppInfo>> getInstalledApps();
+  Future<AppBlockerPermissions> getAppBlockerPermissions();
+  Future<void> openUsageAccessSettings();
+  Future<void> openOverlayPermissionSettings();
 }
 
 class MethodChannelVpnBridge implements VpnBridge {
@@ -361,5 +366,32 @@ class MethodChannelVpnBridge implements VpnBridge {
   @override
   Future<void> openExternalUrl(String url) async {
     await _methodChannel.invokeMethod<bool>('openExternalUrl', {'url': url});
+  }
+
+  @override
+  Future<List<InstalledAppInfo>> getInstalledApps() async {
+    final res = await _methodChannel.invokeListMethod<Object?>('getInstalledApps');
+    if (res == null) return const [];
+    return res
+        .whereType<Map<Object?, Object?>>()
+        .map(InstalledAppInfo.fromMap)
+        .where((app) => app.packageName.isNotEmpty)
+        .toList();
+  }
+
+  @override
+  Future<AppBlockerPermissions> getAppBlockerPermissions() async {
+    final res = await _methodChannel.invokeMapMethod<Object?, Object?>('getAppBlockerPermissions');
+    return AppBlockerPermissions.fromMap(res ?? const {});
+  }
+
+  @override
+  Future<void> openUsageAccessSettings() async {
+    await _methodChannel.invokeMethod<bool>('openUsageAccessSettings');
+  }
+
+  @override
+  Future<void> openOverlayPermissionSettings() async {
+    await _methodChannel.invokeMethod<bool>('openOverlayPermissionSettings');
   }
 }

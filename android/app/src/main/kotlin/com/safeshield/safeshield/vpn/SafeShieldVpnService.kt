@@ -705,6 +705,7 @@ class SafeShieldVpnService : VpnService() {
         "distractions" -> "Distracting Websites"
         "focus_distractions" -> "Focus Mode"
         "custom_blocklist" -> "Custom Blocklist"
+        "app_blocker" -> "App Blocker"
         else -> id
     }
 

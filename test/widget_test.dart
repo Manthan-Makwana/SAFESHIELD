@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:safeshield/core/constants/category_catalog.dart';
 import 'package:safeshield/data/database/app_database.dart';
 import 'package:safeshield/data/native/vpn_bridge.dart';
+import 'package:safeshield/domain/models/app_block_rule.dart';
 import 'package:safeshield/domain/models/app_settings.dart';
 import 'package:safeshield/domain/models/app_update_models.dart';
 import 'package:safeshield/domain/models/filter_category.dart';
@@ -23,6 +24,7 @@ class InMemoryAppDatabase implements AppDatabase {
     for (final c in CategoryCatalog.all) c.id: c.defaultEnabled,
   };
   final List<CustomRule> _rules = [];
+  final List<AppBlockRule> _appBlockRules = [];
   int _nextRuleId = 1;
   ActiveFocusSession _focusSession = const ActiveFocusSession();
   final List<FocusSchedule> _schedules = [];
@@ -114,6 +116,20 @@ class InMemoryAppDatabase implements AppDatabase {
     required String categoryId,
     String? comment,
   }) async {}
+
+  @override
+  Future<List<AppBlockRule>> loadAppBlockRules() async => List.of(_appBlockRules);
+
+  @override
+  Future<void> upsertAppBlockRule(AppBlockRule rule) async {
+    _appBlockRules.removeWhere((r) => r.packageName == rule.packageName);
+    _appBlockRules.insert(0, rule);
+  }
+
+  @override
+  Future<void> deleteAppBlockRule(String packageName) async {
+    _appBlockRules.removeWhere((r) => r.packageName == packageName);
+  }
 }
 
 class FakeVpnBridge implements VpnBridge {
@@ -308,6 +324,36 @@ class FakeVpnBridge implements VpnBridge {
 
   @override
   Future<void> openExternalUrl(String url) async {}
+
+  List<InstalledAppInfo> mockInstalledApps = const [
+    InstalledAppInfo(
+      packageName: 'com.google.android.youtube',
+      appName: 'YouTube',
+    ),
+    InstalledAppInfo(
+      packageName: 'com.instagram.android',
+      appName: 'Instagram',
+    ),
+  ];
+
+  AppBlockerPermissions mockAppPermissions = const AppBlockerPermissions(
+    hasUsageAccess: false,
+    hasOverlayPermission: false,
+    launchMonitorActive: false,
+  );
+
+  @override
+  Future<List<InstalledAppInfo>> getInstalledApps() async => mockInstalledApps;
+
+  @override
+  Future<AppBlockerPermissions> getAppBlockerPermissions() async =>
+      mockAppPermissions;
+
+  @override
+  Future<void> openUsageAccessSettings() async {}
+
+  @override
+  Future<void> openOverlayPermissionSettings() async {}
 
   void dispose() => _events.close();
 }

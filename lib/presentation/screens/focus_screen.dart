@@ -1,9 +1,11 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:safeshield/core/constants/app_colors.dart';
 import 'package:safeshield/core/constants/category_catalog.dart';
 import 'package:safeshield/core/utils/domain_validator.dart';
+import 'package:safeshield/domain/models/app_block_rule.dart';
 import 'package:safeshield/domain/models/focus_models.dart';
 import 'package:safeshield/presentation/providers/app_providers.dart';
 import 'package:safeshield/presentation/widgets/section_card.dart';
@@ -275,6 +277,52 @@ class _FocusScreenState extends ConsumerState<FocusScreen> {
                 ),
               ],
             ),
+          ),
+          const SizedBox(height: 18),
+          SectionHeader(
+            title: 'Apps Blocked During Focus',
+            trailing: TextButton.icon(
+              onPressed: () => context.push('/app-blocker?filter=focus'),
+              icon: const Icon(Icons.apps_outlined, size: 18),
+              label: const Text('Manage Apps'),
+            ),
+          ),
+          Builder(
+            builder: (context) {
+              final focusApps = state.appBlockRules
+                  .where((r) => r.enabled && r.scope == AppBlockScope.focusOnly)
+                  .toList();
+              return SectionCard(
+                onTap: () => context.push('/app-blocker?filter=focus'),
+                child: Row(
+                  children: [
+                    Icon(Icons.app_blocking_outlined, color: cs.primary),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            focusApps.isEmpty
+                                ? 'Pick specific apps to lock during Focus'
+                                : focusApps.map((a) => a.appName).join(', '),
+                            style: Theme.of(context).textTheme.titleMedium,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            'Locks selected installed apps automatically whenever a Focus session or schedule is active.',
+                            style: Theme.of(context).textTheme.bodyMedium,
+                          ),
+                        ],
+                      ),
+                    ),
+                    const Icon(Icons.chevron_right),
+                  ],
+                ),
+              );
+            },
           ),
           const SizedBox(height: 18),
           SectionHeader(

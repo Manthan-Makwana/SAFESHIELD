@@ -1,19 +1,19 @@
 {
-  "latestVersionCode": 1,
-  "latestVersionName": "1.0.0",
-  "releaseNotes": "SafeShield v1.0.0: On-device DNS protection, legal & compliance updates, and GitHub-backed in-app updater.",
+  "latestVersionCode": 2,
+  "latestVersionName": "1.1.0",
+  "releaseNotes": "SafeShield v1.1.0: Dual App Blocker (DNS Network Shield + Screen Lock), Focus app rules, and Privacy Policy v2.2.",
   "mandatory": false,
-  "publishedAt": "2026-11-29T10:40:16.728530Z",
-  "apkUrl": "https://github.com/Manthan-Makwana/SAFESHIELD/releases/download/v1.0.0/app-arm64-v8a-release.apk",
-  "sha256": "ca63156efa2287a58553363722dededbeeb0d4c5c260413e803306ba7343e819",
+  "publishedAt": "2026-11-29T12:15:18.490102Z",
+  "apkUrl": "https://github.com/Manthan-Makwana/SAFESHIELD/releases/download/v1.1.0/app-arm64-v8a-release.apk",
+  "sha256": "b96a7364bb827a9f5fe8d6784978daf45ae5395057cab74101c1ac54b40ec824",
   "abiUrls": {
-    "arm64-v8a": "https://github.com/Manthan-Makwana/SAFESHIELD/releases/download/v1.0.0/app-arm64-v8a-release.apk",
-    "armeabi-v7a": "https://github.com/Manthan-Makwana/SAFESHIELD/releases/download/v1.0.0/app-armeabi-v7a-release.apk",
-    "x86_64": "https://github.com/Manthan-Makwana/SAFESHIELD/releases/download/v1.0.0/app-x86_64-release.apk"
+    "arm64-v8a": "https://github.com/Manthan-Makwana/SAFESHIELD/releases/download/v1.1.0/app-arm64-v8a-release.apk",
+    "armeabi-v7a": "https://github.com/Manthan-Makwana/SAFESHIELD/releases/download/v1.1.0/app-armeabi-v7a-release.apk",
+    "x86_64": "https://github.com/Manthan-Makwana/SAFESHIELD/releases/download/v1.1.0/app-x86_64-release.apk"
   },
   "abiSha256": {
-    "arm64-v8a": "ca63156efa2287a58553363722dededbeeb0d4c5c260413e803306ba7343e819",
-    "armeabi-v7a": "8a35cc5ad008d3fba2a493ad4cb796ce6071650742d2b2c6625e0fa9eb79fc2b",
-    "x86_64": "721ce42fecc4ac8b2fad62ba15c82e3f8b3e32a7e167974ae211ca8850946d68"
+    "arm64-v8a": "b96a7364bb827a9f5fe8d6784978daf45ae5395057cab74101c1ac54b40ec824",
+    "armeabi-v7a": "a3c96c96c794a48e06d5e342b510d726b85612b6fb1ebd4a5fa79ac3336d929c",
+    "x86_64": "75f445ab0d8e217b2649e468cece57355ba4b823fef231df864dbbd43d33efd6"
   }
 }

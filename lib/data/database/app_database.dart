@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:path/path.dart' as p;
 import 'package:safeshield/core/constants/category_catalog.dart';
+import 'package:safeshield/domain/models/app_block_rule.dart';
 import 'package:safeshield/domain/models/app_settings.dart';
 import 'package:safeshield/domain/models/filter_category.dart';
 import 'package:safeshield/domain/models/focus_models.dart';
@@ -9,7 +10,7 @@ import 'package:sqflite/sqflite.dart';
 class AppDatabase {
   AppDatabase._(this._db);
 
-  static const int currentVersion = 3;
+  static const int currentVersion = 4;
   final Database _db;
 
   static Future<AppDatabase> open({
@@ -96,6 +97,18 @@ class AppDatabase {
         withdrawn_at_ms INTEGER
       )
     ''');
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS app_block_rules (
+        package_name TEXT PRIMARY KEY,
+        app_name TEXT NOT NULL,
+        scope TEXT NOT NULL DEFAULT 'always',
+        block_launch INTEGER NOT NULL DEFAULT 1,
+        block_network INTEGER NOT NULL DEFAULT 1,
+        domains_csv TEXT NOT NULL DEFAULT '',
+        enabled INTEGER NOT NULL DEFAULT 1,
+        created_at_ms INTEGER NOT NULL
+      )
+    ''');
 
     await _seedDefaults(db);
   }
@@ -119,6 +132,20 @@ class AppDatabase {
           version TEXT NOT NULL,
           accepted_at_ms INTEGER NOT NULL,
           withdrawn_at_ms INTEGER
+        )
+      ''');
+    }
+    if (oldVersion < 4) {
+      await db.execute('''
+        CREATE TABLE IF NOT EXISTS app_block_rules (
+          package_name TEXT PRIMARY KEY,
+          app_name TEXT NOT NULL,
+          scope TEXT NOT NULL DEFAULT 'always',
+          block_launch INTEGER NOT NULL DEFAULT 1,
+          block_network INTEGER NOT NULL DEFAULT 1,
+          domains_csv TEXT NOT NULL DEFAULT '',
+          enabled INTEGER NOT NULL DEFAULT 1,
+          created_at_ms INTEGER NOT NULL
         )
       ''');
     }
@@ -449,5 +476,28 @@ class AppDatabase {
       'comment': comment,
       'created_at_ms': DateTime.now().millisecondsSinceEpoch,
     });
+  }
+
+  // ---------------- App Blocker Rules ----------------
+
+  Future<List<AppBlockRule>> loadAppBlockRules() async {
+    final rows = await _db.query('app_block_rules', orderBy: 'created_at_ms DESC');
+    return rows.map(AppBlockRule.fromDbMap).toList();
+  }
+
+  Future<void> upsertAppBlockRule(AppBlockRule rule) async {
+    await _db.insert(
+      'app_block_rules',
+      rule.toDbMap(),
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+  }
+
+  Future<void> deleteAppBlockRule(String packageName) async {
+    await _db.delete(
+      'app_block_rules',
+      where: 'package_name = ?',
+      whereArgs: [packageName],
+    );
   }
 }

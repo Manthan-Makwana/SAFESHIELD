@@ -77,7 +77,7 @@ footer a { color: var(--accent); text-decoration: none; }
     </div>
   </header>
   <main>
-    <span class="meta">Version 2.1 • Effective November 29, 2026 • Updated November 29, 2026</span>
+    <span class="meta">Version 2.2 • Effective November 29, 2026 • Updated November 29, 2026</span>
     <h1>Privacy Policy</h1>
     <nav class="toc" aria-label="Table of contents">
       <strong>Table of Contents</strong>
@@ -194,15 +194,18 @@ footer a { color: var(--accent); text-decoration: none; }
 <p>• FOREGROUND_SERVICE &amp; FOREGROUND_SERVICE_SPECIAL_USE: Required on Android 9+ and Android 14+ (API 34+) to maintain reliable background VPN protection with a persistent notification.</p>
 <p>• POST_NOTIFICATIONS (Android 13+ runtime permission): Displays protection status notifications, optional blocked-website alerts (off by default), and optional app update notifications.</p>
 <p>• USE_BIOMETRIC: Optional biometric authentication (BiometricPrompt) for Strict Mode settings lock.</p>
-<p>• RECEIVE_BOOT_COMPLETED: Allows WorkManager to reschedule background blocklist and update checks after device restart.</p>
-<p>• REQUEST_INSTALL_PACKAGES (Direct APK distribution builds only): Allows launching Android's package installer after SHA-256 and signing-certificate verification when you choose to install an app update from a configured HTTPS manifest. (Removed in Google Play Store builds.)</p>
+<p>• PACKAGE_USAGE_STATS (Optional Usage Access permission): Used strictly on-device only when you configure App Blocker launch locks so SafeShield can detect the currently active foreground app package and lock blocked apps immediately. Foreground package checks run ephemerally in RAM and are never retained as an app-usage log or transmitted externally.</p>
+<p>• SYSTEM_ALERT_WINDOW (Optional Display Over Other Apps permission): Enables SafeShield to display its lock screen cleanly when a blocked application opens.</p>
+<p>• Launcher App Queries (PackageManager MAIN/LAUNCHER): Used strictly locally to populate the App Blocker picker with your installed apps; your app list never leaves your device.</p>
+<p>• RECEIVE_BOOT_COMPLETED: Allows WorkManager and App Blocker boot receivers to reschedule background updates and restore active protection after device restart.</p>
+<p>• REQUEST_INSTALL_PACKAGES (Direct APK distribution builds only): Allows launching Android's package installer after SHA-256 and signing-certificate verification when you choose to install an app update from the official GitHub HTTPS manifest. (Removed in Google Play Store builds.)</p>
 </section>
 <section class="card" id="local_storage">
 <h2>13. Local Data Storage</h2>
 <p>All persistent data is stored inside Android's private app sandbox with android:allowBackup=&quot;false&quot; and android:fullBackupContent=&quot;false&quot;:</p>
-<p>• safeshield_app.db: User settings, theme/language preferences, category selections, custom rules, Focus sessions/schedules, consent version/timestamp records, and local false-positive reports.</p>
+<p>• safeshield_app.db: User settings, theme/language preferences, category selections, custom domain rules, App Blocker rules (app_block_rules), Focus sessions/schedules, consent version/timestamp records, and local false-positive reports.</p>
 <p>• safeshield_native.db: Daily category block counts, optional detailed blocked events, VPN session durations, blocklist metadata, and custom rule mirror.</p>
-<p>• SharedPreferences: Runtime filtering snapshot flags (safeshield_native_config), PBKDF2-salted &amp; Keystore-sealed Strict Mode PIN data (safeshield_security_prefs), and updater preferences (safeshield_updater_prefs).</p>
+<p>• SharedPreferences: Runtime filtering snapshot flags (safeshield_native_config), App Blocker launch rules (safeshield_app_blocker_prefs), PBKDF2-salted &amp; Keystore-sealed Strict Mode PIN data (safeshield_security_prefs), and updater preferences (safeshield_updater_prefs).</p>
 <p>• Blocklist Snapshots &amp; Update Cache: Gzipped CRC32-verified snapshots (active_blocklist.bin.gz, backup_blocklist.bin.gz) in internal filesDir, and temporary verified APK downloads in cacheDir/updates/.</p>
 </section>
 <section class="card" id="cloud_storage">
@@ -320,7 +323,7 @@ footer a { color: var(--accent); text-decoration: none; }
 </section>
 <section class="card" id="version">
 <h2>34. Policy Version</h2>
-<p>Document Version: 2.1 (Professional Compliance Draft — Pending Developer Entity Details &amp; Legal Counsel Review).</p>
+<p>Document Version: 2.2 (Professional Compliance Draft — Pending Developer Entity Details &amp; Legal Counsel Review).</p>
 </section>
   </main>
   <footer>

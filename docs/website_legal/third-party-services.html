@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SafeShield — Third-Party Services &amp; DNS Providers Disclosure</title>
+  <style>:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0B1220;
+  --muted: #64748B;
+  --accent: #2563EB;
+  --ok: #10B981;
+  --border: #E2E8F0;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+}
+header {
+  background: #0B1220;
+  color: #F8FAFC;
+  padding: 20px 24px;
+}
+header .inner, main, footer .inner {
+  max-width: 920px;
+  margin: 0 auto;
+}
+header a { color: #93C5FD; text-decoration: none; font-weight: 600; }
+main { padding: 32px 24px 56px; }
+.meta {
+  display: inline-block;
+  background: #D1FAE5;
+  color: #064E3B;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+.toc, .card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 24px;
+  margin-bottom: 18px;
+}
+.toc ul { margin: 8px 0 0; padding-left: 20px; columns: 2; gap: 24px; }
+.toc a { color: var(--accent); text-decoration: none; }
+h1 { margin: 0 0 10px; font-size: 2rem; letter-spacing: -0.02em; }
+h2 { margin: 0 0 12px; font-size: 1.2rem; color: var(--accent); }
+p { margin: 0 0 10px; white-space: pre-line; }
+footer {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  padding: 24px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+footer nav { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-bottom: 12px; }
+footer a { color: var(--accent); text-decoration: none; }
+@media (max-width: 680px) { .toc ul { columns: 1; } }
+@media print {
+  header, footer, .toc { background: #fff; color: #000; border-color: #ccc; }
+  .card { break-inside: avoid; border: 1px solid #ddd; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="inner">
+      <a href="legal.html">SafeShield Legal Center</a>
+    </div>
+  </header>
+  <main>
+    <span class="meta">Version 2.1 • Effective November 29, 2026 • Updated November 29, 2026</span>
+    <h1>Third-Party Services &amp; DNS Providers Disclosure</h1>
+    <nav class="toc" aria-label="Table of contents">
+      <strong>Table of Contents</strong>
+      <ul><li><a href="#dns_providers">1. Integrated Upstream DNS Resolvers (User-Selectable)</a></li>
+<li><a href="#blocklist_sources">2. Public Domain Blocklist Sources (HTTPS Only)</a></li>
+<li><a href="#optional_updater">3. Optional User-Configured App Update Server</a></li></ul>
+    </nav>
+    <section class="card" id="dns_providers">
+<h2>1. Integrated Upstream DNS Resolvers (User-Selectable)</h2>
+<p>Only permitted DNS domain queries (never full URLs or HTTPS traffic) are forwarded to the single upstream resolver selected by you:</p>
+<p>• Cloudflare Family DNS (Default — 1.1.1.3 / 1.0.0.3, DoH https://family.cloudflare-dns.com/dns-query) &amp; Cloudflare Standard (1.1.1.1 / 1.0.0.1)
+  Purpose: DNS resolution &amp; optional upstream malware/adult filtering.
+  Data Shared: Queried domain name + client IP address.
+  Retention: Non-volatile source IP not stored; diagnostic packet sampling &lt;=0.05% purged rapidly per Cloudflare docs.
+  Privacy: https://www.cloudflare.com/privacypolicy/ | Terms: https://www.cloudflare.com/terms/</p>
+<p>• CleanBrowsing Family Filter (185.228.168.168 / 185.228.169.168, DoH https://doh.cleanbrowsing.org/doh/family-filter/)
+  Purpose: Family-safe DNS filtering.
+  Data Shared: Queried domain name + client IP address.
+  Retention: Free public resolver states no PII/query logs retained; anonymized aggregates kept for operations.
+  Privacy: https://cleanbrowsing.org/privacy | Terms: https://cleanbrowsing.org/terms</p>
+<p>• AdGuard Family DNS (94.140.14.15 / 94.140.15.16, DoH https://family.adguard-dns.com/dns-query)
+  Purpose: Adult, ad, tracker &amp; phishing DNS filtering.
+  Data Shared: Queried domain name + client IP address.
+  Privacy: https://adguard-dns.io/en/privacy.html | Terms: https://adguard-dns.io/en/eula.html</p>
+<p>• Quad9 Security DNS (9.9.9.9 / 149.112.112.112, DoH https://dns.quad9.net/dns-query)
+  Purpose: Threat-intelligence malware/phishing DNS blocking (operated by non-profit Quad9 Foundation, Switzerland).
+  Retention: Client IP addresses kept in RAM only for response delivery, never persisted to disk.
+  Privacy: https://quad9.net/privacy/policy/ | Compliance: https://quad9.net/privacy/compliance/</p>
+<p>• Custom DNS Server (User-Entered IPv4/IPv6): Governed by the operator of the IP address you configure.</p>
+</section>
+<section class="card" id="blocklist_sources">
+<h2>2. Public Domain Blocklist Sources (HTTPS Only)</h2>
+<p>• StevenBlack Unified Hosts &amp; Extensions (raw.githubusercontent.com/StevenBlack/hosts) — MIT License. Static hosts files fetched over HTTPS; no user data transmitted.</p>
+<p>• HaGeZi DNS Blocklists (raw.githubusercontent.com/hagezi/dns-blocklists) — GNU GPL-3.0 License. Static domain lists fetched over HTTPS; no user data transmitted.</p>
+</section>
+<section class="card" id="optional_updater">
+<h2>3. Optional User-Configured App Update Server</h2>
+<p>SafeShield includes an inbuilt APK updater that is dormant until an HTTPS version.json manifest URL is configured. When configured, it performs HTTPS GET requests for version.json and matching APKs (verifying SHA-256 and signing certificates). SafeShield bundles ZERO analytics, crash-reporting, or advertising SDKs.</p>
+</section>
+  </main>
+  <footer>
+  <div class="inner">
+    <nav aria-label="Legal documents">
+      <a href="legal.html">Legal Hub</a>
+<a href="privacy-policy.html">Privacy Policy</a>
+<a href="terms-and-conditions.html">Terms and Conditions</a>
+<a href="vpn-disclosure.html">VPN Usage &amp; Network Filtering Disclosure</a>
+<a href="acceptable-use.html">Acceptable Use Policy</a>
+<a href="disclaimer.html">Content Filtering &amp; Protection Disclaimer</a>
+<a href="data-retention.html">Data Retention &amp; Deletion Policy</a>
+<a href="childrens-privacy.html">Children's Privacy &amp; Parental Consent Policy</a>
+<a href="third-party-services.html">Third-Party Services &amp; DNS Providers Disclosure</a>
+<a href="security-policy.html">Security &amp; Vulnerability Disclosure Policy</a>
+<a href="licenses.html">Open-Source Licenses</a>
+    </nav>
+    <p>Contact: [SUPPORT_EMAIL — Placeholder Pending Developer Confirmation] | Privacy: [PRIVACY_EMAIL — Placeholder Pending Developer Confirmation] | Grievance: [GRIEVANCE_EMAIL — Placeholder Pending Developer Confirmation]</p>
+    <p>SafeShield (com.safeshield.safeshield) — [LEGAL_ENTITY_NAME — Placeholder Pending Developer Confirmation]</p>
+  </div>
+</footer>
+</body>
+</html>

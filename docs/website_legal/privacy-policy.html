@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SafeShield — Privacy Policy</title>
+  <style>:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0B1220;
+  --muted: #64748B;
+  --accent: #2563EB;
+  --ok: #10B981;
+  --border: #E2E8F0;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+}
+header {
+  background: #0B1220;
+  color: #F8FAFC;
+  padding: 20px 24px;
+}
+header .inner, main, footer .inner {
+  max-width: 920px;
+  margin: 0 auto;
+}
+header a { color: #93C5FD; text-decoration: none; font-weight: 600; }
+main { padding: 32px 24px 56px; }
+.meta {
+  display: inline-block;
+  background: #D1FAE5;
+  color: #064E3B;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+.toc, .card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 24px;
+  margin-bottom: 18px;
+}
+.toc ul { margin: 8px 0 0; padding-left: 20px; columns: 2; gap: 24px; }
+.toc a { color: var(--accent); text-decoration: none; }
+h1 { margin: 0 0 10px; font-size: 2rem; letter-spacing: -0.02em; }
+h2 { margin: 0 0 12px; font-size: 1.2rem; color: var(--accent); }
+p { margin: 0 0 10px; white-space: pre-line; }
+footer {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  padding: 24px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+footer nav { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-bottom: 12px; }
+footer a { color: var(--accent); text-decoration: none; }
+@media (max-width: 680px) { .toc ul { columns: 1; } }
+@media print {
+  header, footer, .toc { background: #fff; color: #000; border-color: #ccc; }
+  .card { break-inside: avoid; border: 1px solid #ddd; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="inner">
+      <a href="legal.html">SafeShield Legal Center</a>
+    </div>
+  </header>
+  <main>
+    <span class="meta">Version 2.1 • Effective November 29, 2026 • Updated November 29, 2026</span>
+    <h1>Privacy Policy</h1>
+    <nav class="toc" aria-label="Table of contents">
+      <strong>Table of Contents</strong>
+      <ul><li><a href="#introduction">1. Introduction</a></li>
+<li><a href="#scope">2. Scope of the Privacy Policy</a></li>
+<li><a href="#identity">3. Developer or Company Identity</a></li>
+<li><a href="#definitions">4. Definitions</a></li>
+<li><a href="#info_we_collect">5. Information We Collect (Developer-Side vs. On-Device)</a></li>
+<li><a href="#info_not_collected">6. Information We Do Not Collect</a></li>
+<li><a href="#info_auto_processed">7. Information Processed Automatically</a></li>
+<li><a href="#vpn_network_processing">8. VPN and Network Data Processing</a></li>
+<li><a href="#dns_queries">9. DNS Queries and Domain Filtering</a></li>
+<li><a href="#browsing_logs">10. Browsing History and Activity Logs</a></li>
+<li><a href="#device_info">11. Device Information</a></li>
+<li><a href="#app_permissions">12. Application Permissions</a></li>
+<li><a href="#local_storage">13. Local Data Storage</a></li>
+<li><a href="#cloud_storage">14. Cloud Data Storage</a></li>
+<li><a href="#purpose_processing">15. Purpose of Data Processing</a></li>
+<li><a href="#legal_basis">16. Applicable Legal Basis for Processing</a></li>
+<li><a href="#third_party_providers">17. Third-Party Service Providers</a></li>
+<li><a href="#info_sharing">18. Information Sharing and Disclosure</a></li>
+<li><a href="#international_transfers">19. International Data Transfers</a></li>
+<li><a href="#retention_periods">20. Data Retention Periods</a></li>
+<li><a href="#deletion_procedures">21. Data Deletion Procedures</a></li>
+<li><a href="#security_measures">22. Data Security Measures</a></li>
+<li><a href="#user_rights">23. User Privacy Rights</a></li>
+<li><a href="#consent_withdrawal">24. Consent and Withdrawal of Consent</a></li>
+<li><a href="#childrens_privacy">25. Children's Privacy</a></li>
+<li><a href="#parental_consent">26. Parental Consent</a></li>
+<li><a href="#cookies">27. Cookies and Website Technologies</a></li>
+<li><a href="#external_links">28. External Website Links</a></li>
+<li><a href="#legal_disclosure">29. Legal Disclosure Obligations</a></li>
+<li><a href="#policy_changes">30. Changes to the Privacy Policy</a></li>
+<li><a href="#grievance">31. Grievance Redressal</a></li>
+<li><a href="#contact">32. Contact Information</a></li>
+<li><a href="#effective_date">33. Effective Date and Last Updated Date</a></li>
+<li><a href="#version">34. Policy Version</a></li></ul>
+    </nav>
+    <section class="card" id="introduction">
+<h2>1. Introduction</h2>
+<p>This Privacy Policy explains how SafeShield (&quot;SafeShield&quot;, &quot;the Application&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;) processes, stores, protects, and discloses information when you install or use the SafeShield Android application and visit SafeShield's official legal and informational web pages.</p>
+<p>SafeShield is a local-first, offline-capable DNS content filtering and digital protection application for Android. We distinguish clearly between information processed ephemerally in device memory, information stored locally on your device, and domain lookup queries transmitted externally only when necessary for DNS resolution or user-initiated/scheduled updates.</p>
+</section>
+<section class="card" id="scope">
+<h2>2. Scope of the Privacy Policy</h2>
+<p>This Privacy Policy applies to the SafeShield Android mobile application (com.safeshield.safeshield) and the legal/documentation web pages hosted at [OFFICIAL_WEBSITE_URL — e.g., https://safeshield.example.com].</p>
+<p>It does not govern third-party websites, applications, or external DNS resolvers that you connect to independently or select as your upstream DNS provider.</p>
+</section>
+<section class="card" id="identity">
+<h2>3. Developer or Company Identity</h2>
+<p>• Application Name: SafeShield (com.safeshield.safeshield)</p>
+<p>• Developer Name: [DEVELOPER_NAME — Placeholder Pending Developer Confirmation]</p>
+<p>• Legal Entity / Data Fiduciary: [LEGAL_ENTITY_NAME — Placeholder Pending Developer Confirmation]</p>
+<p>• Registered Address: [REGISTERED_ADDRESS — Placeholder Pending Developer Confirmation]</p>
+<p>• Official Website: [OFFICIAL_WEBSITE_URL — e.g., https://safeshield.example.com]</p>
+<p>• Privacy Contact: [PRIVACY_EMAIL — Placeholder Pending Developer Confirmation]</p>
+</section>
+<section class="card" id="definitions">
+<h2>4. Definitions</h2>
+<p>• &quot;DNS Query&quot;: A Domain Name System lookup (for example, resolving &quot;example.com&quot; to an IP address) containing the queried domain name and record type—not full URL paths, query strings, form fields, cookies, or message bodies.</p>
+<p>• &quot;Local TUN Interface&quot;: A virtual network interface created in device memory via Android's android.net.VpnService API.</p>
+<p>• &quot;Upstream DNS Resolver&quot;: The external DNS server selected by you in Settings (default: Cloudflare Family DNS 1.1.1.3) to resolve domain names not blocked locally.</p>
+<p>• &quot;Detailed Domain Logging&quot;: An optional, off-by-default toggle that records blocked hostnames and timestamps locally on your device.</p>
+<p>• &quot;Data Principal / Data Subject&quot;: The individual user whose data is processed under applicable laws such as India's DPDP Act, 2023 or the EU/UK GDPR.</p>
+</section>
+<section class="card" id="info_we_collect">
+<h2>5. Information We Collect (Developer-Side vs. On-Device)</h2>
+<p>Developer-Side Collection: SafeShield does not operate backend user accounts, analytics servers, advertising networks, or remote logging databases. SafeShield developers do not collect or receive your browsing history, DNS queries, IP addresses, or custom rules.</p>
+<p>On-Device Processing &amp; Storage: SafeShield processes DNS domain names ephemerally in device memory to apply filtering rules, stores aggregate daily blocked counts per category locally in SQLite, stores your preferences/rules locally, and stores blocked domain hostnames locally ONLY if you explicitly opt in to Detailed Domain Logging.</p>
+</section>
+<section class="card" id="info_not_collected">
+<h2>6. Information We Do Not Collect</h2>
+<p>SafeShield never collects, accesses, decrypts, or transmits:</p>
+<p>• Full website URLs, webpage HTML, search queries, form inputs, cookies, or session tokens.</p>
+<p>• Email contents, email headers, SMS messages, or chat messages inside messaging applications.</p>
+<p>• HTTPS encrypted payloads (SafeShield never installs a root TLS/SSL certificate).</p>
+<p>• Contacts, call logs, photos, camera, microphone, or GPS location.</p>
+<p>• Advertising IDs (AAID), IMEI, SIM serial numbers, or hardware MAC addresses.</p>
+<p>• User account credentials, payment card numbers, or subscription billing records (SafeShield has no user accounts or in-app payments).</p>
+</section>
+<section class="card" id="info_auto_processed">
+<h2>7. Information Processed Automatically</h2>
+<p>When SafeShield protection is active, the following technical signals are processed automatically in local memory:</p>
+<p>• Outgoing DNS query packets (queried domain name, DNS record type such as A/AAAA, transaction ID) routed to the local TUN DNS endpoints.</p>
+<p>• Network connectivity metadata from Android ConnectivityManager (connection type label such as Wi-Fi, Mobile 5G, Mobile 4G, Ethernet, or Offline, and whether Android Private DNS is active).</p>
+<p>• Ephemeral in-memory DNS cache entries (DnsCache, bounded to 2,048 entries with 30–3,600 second TTL, cleared on rule changes or service stop).</p>
+</section>
+<section class="card" id="vpn_network_processing">
+<h2>8. VPN and Network Data Processing</h2>
+<p>SafeShield creates a local DNS-only TUN interface with virtual addresses 10.111.222.1/32 (IPv4) and fd11:1111:1111::1/128 (IPv6), routing ONLY the virtual DNS endpoints 10.111.222.2/32 and fd11:1111:1111::2/128 through the TUN interface.</p>
+<p>All regular web, video, email, messaging, and app traffic travels directly over your device's physical Wi-Fi or mobile interface without entering SafeShield's TUN interface. SafeShield excludes its own package name (addDisallowedApplication) to prevent routing loops.</p>
+<p>When Android displays its standard system notice stating that network activity may be visible to &quot;the VPN provider,&quot; that refers solely to the SafeShield app running locally on your device.</p>
+</section>
+<section class="card" id="dns_queries">
+<h2>9. DNS Queries and Domain Filtering</h2>
+<p>Each DNS query entering the local TUN interface is evaluated in memory against SafeShield's deterministic precedence order: (1) Custom Allowlist, (2) Custom Blocklist, (3) Firefox DoH Canary (use-application-dns.net), (4) Active Focus Mode, and (5) Enabled Category Blocklists.</p>
+<p>If blocked, SafeShield generates a local NXDOMAIN (or optional 0.0.0.0/::) response immediately—the query is never sent to any external server. If allowed, only the DNS domain query is forwarded to your selected Upstream DNS Resolver via protected sockets (UDP/TCP port 53 or optional RFC 8484 DNS-over-HTTPS).</p>
+</section>
+<section class="card" id="browsing_logs">
+<h2>10. Browsing History and Activity Logs</h2>
+<p>SafeShield does not record full browsing history. By default, SafeShield records only anonymous-style local aggregate counters (date key YYYY-MM-DD, category ID, total blocked DNS requests count) and VPN session start/end durations in safeshield_native.db.</p>
+<p>Optional Detailed Domain Logging: Disabled by default. Only if you explicitly enable &quot;Detailed Domain Logging&quot; does SafeShield store blocked domain names and timestamps locally in the blocked_events table (capped at 2,500 most recent events and pruned by your retention setting). Note that DNS request counts represent individual DNS queries, not deduplicated website visits.</p>
+</section>
+<section class="card" id="device_info">
+<h2>11. Device Information</h2>
+<p>SafeShield reads local runtime metadata (app versionName, versionCode, Android SDK level, Android release version, device manufacturer/model, and supported CPU ABI such as arm64-v8a) locally via PackageManager and android.os.Build to display version diagnostics in Settings and select the matching APK ABI if you use the optional Software Updates feature.</p>
+<p>Device model and version strings are not sent to any telemetry server. During HTTPS blocklist downloads or update checks, only standard HTTP request headers (such as User-Agent &quot;SafeShield-Android/...&quot;) are sent to the target server.</p>
+</section>
+<section class="card" id="app_permissions">
+<h2>12. Application Permissions</h2>
+<p>• BIND_VPN_SERVICE: Required to create the local on-device DNS TUN interface after user consent.</p>
+<p>• INTERNET: Required to forward allowed DNS queries to your chosen upstream DNS resolver, download HTTPS blocklist updates, and optionally check user-configured app update manifests.</p>
+<p>• ACCESS_NETWORK_STATE: Used locally to detect Wi-Fi/Mobile/Offline transitions and Android Private DNS status.</p>
+<p>• FOREGROUND_SERVICE &amp; FOREGROUND_SERVICE_SPECIAL_USE: Required on Android 9+ and Android 14+ (API 34+) to maintain reliable background VPN protection with a persistent notification.</p>
+<p>• POST_NOTIFICATIONS (Android 13+ runtime permission): Displays protection status notifications, optional blocked-website alerts (off by default), and optional app update notifications.</p>
+<p>• USE_BIOMETRIC: Optional biometric authentication (BiometricPrompt) for Strict Mode settings lock.</p>
+<p>• RECEIVE_BOOT_COMPLETED: Allows WorkManager to reschedule background blocklist and update checks after device restart.</p>
+<p>• REQUEST_INSTALL_PACKAGES (Direct APK distribution builds only): Allows launching Android's package installer after SHA-256 and signing-certificate verification when you choose to install an app update from a configured HTTPS manifest. (Removed in Google Play Store builds.)</p>
+</section>
+<section class="card" id="local_storage">
+<h2>13. Local Data Storage</h2>
+<p>All persistent data is stored inside Android's private app sandbox with android:allowBackup=&quot;false&quot; and android:fullBackupContent=&quot;false&quot;:</p>
+<p>• safeshield_app.db: User settings, theme/language preferences, category selections, custom rules, Focus sessions/schedules, consent version/timestamp records, and local false-positive reports.</p>
+<p>• safeshield_native.db: Daily category block counts, optional detailed blocked events, VPN session durations, blocklist metadata, and custom rule mirror.</p>
+<p>• SharedPreferences: Runtime filtering snapshot flags (safeshield_native_config), PBKDF2-salted &amp; Keystore-sealed Strict Mode PIN data (safeshield_security_prefs), and updater preferences (safeshield_updater_prefs).</p>
+<p>• Blocklist Snapshots &amp; Update Cache: Gzipped CRC32-verified snapshots (active_blocklist.bin.gz, backup_blocklist.bin.gz) in internal filesDir, and temporary verified APK downloads in cacheDir/updates/.</p>
+</section>
+<section class="card" id="cloud_storage">
+<h2>14. Cloud Data Storage</h2>
+<p>Not applicable in the current version. SafeShield operates offline-first and stores zero user data in any SafeShield cloud database or user account.</p>
+</section>
+<section class="card" id="purpose_processing">
+<h2>15. Purpose of Data Processing</h2>
+<p>Information processed locally on your device is used strictly to:</p>
+<p>• Perform on-device DNS domain filtering across enabled categories, custom rules, and Focus schedules.</p>
+<p>• Forward permitted domain lookups to your chosen Upstream DNS Resolver and enforce DNS-level SafeSearch / YouTube Restricted Mode when enabled.</p>
+<p>• Display accurate Activity statistics and VPN session status.</p>
+<p>• Enforce Strict Mode PIN/biometric settings locks.</p>
+<p>• Download and verify public domain blocklists and user-configured application updates.</p>
+</section>
+<section class="card" id="legal_basis">
+<h2>16. Applicable Legal Basis for Processing</h2>
+<p>Depending on your jurisdiction:</p>
+<p>• India DPDP Act, 2023 &amp; DPDP Rules, 2025: Explicit, free, specific, informed, unconditional, and unambiguous consent (for VPN activation, policy acknowledgement, and opt-in Detailed Domain Logging), plus legitimate/certain legitimate uses where strictly necessary to deliver requested device-level filtering.</p>
+<p>• EU/UK GDPR: Consent (Article 6(1)(a)) for optional features such as Detailed Domain Logging and VPN activation, and Performance of a Requested Service / Legitimate Interests (Article 6(1)(b)/(f)) strictly for local filtering operation.</p>
+</section>
+<section class="card" id="third_party_providers">
+<h2>17. Third-Party Service Providers</h2>
+<p>SafeShield does not bundle third-party advertising, analytics, or crash-reporting SDKs. External communication occurs only with:</p>
+<p>• Your selected Upstream DNS Resolver (Cloudflare Family 1.1.1.3 / Standard 1.1.1.1, CleanBrowsing Family, AdGuard Family, Quad9, or your Custom DNS), which receives allowed DNS domain queries and your device IP address as required for DNS resolution.</p>
+<p>• Public Blocklist Hosts (raw.githubusercontent.com hosting StevenBlack MIT Hosts and HaGeZi GPL-3.0 lists), which receive HTTPS GET requests to fetch static domain list files.</p>
+<p>• Optional User-Configured App Update Server (disabled until you configure an HTTPS manifest URL), which receives HTTPS GET requests for version.json and matching APKs.</p>
+<p>Full provider URLs, terms, and retention summaries are published in SafeShield's Third-Party Services Disclosure.</p>
+</section>
+<section class="card" id="info_sharing">
+<h2>18. Information Sharing and Disclosure</h2>
+<p>We do not sell, rent, trade, or share personal information with advertisers, data brokers, or marketing partners. External disclosure occurs solely when your device sends permitted DNS queries to your chosen Upstream DNS Resolver or downloads public blocklist/update files over HTTPS.</p>
+</section>
+<section class="card" id="international_transfers">
+<h2>19. International Data Transfers</h2>
+<p>SafeShield developers do not transfer your data internationally because no SafeShield server collects it. However, if you select an anycast or foreign Upstream DNS Resolver (such as Cloudflare, CleanBrowsing, AdGuard, or Quad9), permitted DNS domain queries may be routed to the nearest resolver PoP globally in accordance with that provider's privacy policy.</p>
+</section>
+<section class="card" id="retention_periods">
+<h2>20. Data Retention Periods</h2>
+<p>• Ephemeral DNS Cache: 30 to 3,600 seconds in RAM; cleared on rule changes or VPN stop.</p>
+<p>• Activity Statistics, Sessions &amp; Detailed Logs: Automatically pruned according to your configured retention period (7, 30, or 90 days; default 30 days). Detailed logs are additionally capped at 2,500 most recent records.</p>
+<p>• Downloaded Update APKs: Stored temporarily in cacheDir/updates/ and overwritten or cleared before new downloads.</p>
+<p>• Preferences, Custom Rules, Focus Schedules &amp; Consent Records: Retained locally until modified by you, reset, or uninstalled.</p>
+</section>
+<section class="card" id="deletion_procedures">
+<h2>21. Data Deletion Procedures</h2>
+<p>You can delete local activity data immediately at any time:</p>
+<p>• Tap Settings → Privacy → Clear Activity History (or Activity → menu → Clear Activity Data) to erase daily counters, VPN session records, and detailed domain logs.</p>
+<p>• Adjust Settings → Privacy → Data Retention Period to prune older entries.</p>
+<p>• Disable Detailed Domain Logging at any time in Activity or Settings.</p>
+<p>• Uninstall SafeShield from Android Settings to permanently delete the entire local app sandbox and all SQLite databases.</p>
+</section>
+<section class="card" id="security_measures">
+<h2>22. Data Security Measures</h2>
+<p>• Strict Mode PINs are salted with a 16-byte SecureRandom salt, hashed with PBKDF2WithHmacSHA256 (120,000 iterations), verified in constant time (MessageDigest.isEqual), and sealed using AndroidKeyStore AES-256-GCM.</p>
+<p>• Cleartext HTTP traffic is blocked app-wide via network_security_config.xml (cleartextTrafficPermitted=&quot;false&quot;).</p>
+<p>• Blocklist snapshots use CRC32 checksum validation and atomic staging with rollback.</p>
+<p>• Optional APK updates verify HTTPS, 64-character SHA-256 checksums, and matching signing certificates.</p>
+<p>• android:allowBackup=&quot;false&quot; blocks unencrypted ADB/cloud backups of app databases.</p>
+</section>
+<section class="card" id="user_rights">
+<h2>23. User Privacy Rights</h2>
+<p>Under applicable laws (including India's DPDP Act, 2023 and EU/UK GDPR), you have rights to access, review, export, correct, and erase your data, as well as withdraw consent and seek grievance redressal.</p>
+<p>Inside SafeShield, you can inspect all stored categories/rules, export your configuration &amp; summary JSON via Android SAF (Settings → Privacy → Export Personal Data), edit/delete custom rules, clear activity history, and withdraw optional consent.</p>
+</section>
+<section class="card" id="consent_withdrawal">
+<h2>24. Consent and Withdrawal of Consent</h2>
+<p>• Optional Detailed Domain Logging is off by default and requires your explicit opt-in; you may toggle it off at any time without affecting VPN content filtering.</p>
+<p>• You may turn off local VPN protection at any time from the Home Dashboard toggle or Android's persistent notification (&quot;Pause&quot; button), or revoke VPN permission in Android System Settings.</p>
+<p>• SafeShield records policy version acknowledgements and timestamps locally in SQLite and never uses preselected optional consent checkboxes.</p>
+</section>
+<section class="card" id="childrens_privacy">
+<h2>25. Children's Privacy</h2>
+<p>SafeShield is a general-audience digital safety and parental/family content-filtering utility, not an app directed at children for social interaction or behavioral profiling. SafeShield creates no user accounts and collects no personal data of minors on developer servers. Under India's DPDP Act, 2023 (threshold: under 18) and US COPPA (threshold: under 13), parents or legal guardians remain responsible for configuring and supervising the device. See our separate Children's Privacy &amp; Parental Consent Policy.</p>
+</section>
+<section class="card" id="parental_consent">
+<h2>26. Parental Consent</h2>
+<p>Where SafeShield is installed on a minor's device by a parent or legal guardian, the parent or guardian must review these disclosures, grant Android VPN permission, and configure Strict Mode / filtering categories with appropriate household transparency. SafeShield performs no behavioral tracking or targeted profiling of any user.</p>
+</section>
+<section class="card" id="cookies">
+<h2>27. Cookies and Website Technologies</h2>
+<p>SafeShield's standalone legal web pages are static HTML documents that use zero advertising cookies, zero third-party analytics scripts, and zero cross-site trackers. If you host SafeShield web pages on third-party infrastructure (such as GitHub Pages or Cloudflare), your hosting provider's standard HTTP server access logs or strictly necessary CDN security checks may apply.</p>
+</section>
+<section class="card" id="external_links">
+<h2>28. External Website Links</h2>
+<p>Our documentation and Open-Source Attribution screens include reference URLs to third-party projects (such as GitHub, Cloudflare, CleanBrowsing, AdGuard, and Quad9). We are not responsible for the privacy practices or content of external websites.</p>
+</section>
+<section class="card" id="legal_disclosure">
+<h2>29. Legal Disclosure Obligations</h2>
+<p>Because SafeShield operates locally on your device without user accounts or cloud logs, SafeShield developers do not possess user browsing histories or DNS logs to produce. Any external DNS provider selected by you is independently subject to applicable legal process under its own privacy policy.</p>
+</section>
+<section class="card" id="policy_changes">
+<h2>30. Changes to the Privacy Policy</h2>
+<p>We may update this Privacy Policy to reflect application changes or legal updates (including phased milestones under India's DPDP Rules, 2025—Phase 1 effective November 13, 2025; Consent Manager provisions November 13, 2026; full substantive Fiduciary obligations May 13, 2027).</p>
+<p>When a material update increases the Privacy Policy version number, SafeShield displays an in-app notice prompting you to review the updated policy.</p>
+</section>
+<section class="card" id="grievance">
+<h2>31. Grievance Redressal</h2>
+<p>In accordance with India's Digital Personal Data Protection Act, 2023, DPDP Rules, 2025, and the Information Technology Act, 2000, you may contact our designated Grievance Officer regarding any privacy concern, consent withdrawal, or data complaint:</p>
+<p>• Grievance Officer: [GRIEVANCE_OFFICER_NAME — Placeholder Pending Developer Confirmation]</p>
+<p>• Grievance Email: [GRIEVANCE_EMAIL — Placeholder Pending Developer Confirmation]</p>
+<p>• Escalation (India): If a privacy grievance remains unresolved after contacting our Grievance Officer, Data Principals in India have the right to escalate a complaint to the Data Protection Board of India (DPBI).</p>
+</section>
+<section class="card" id="contact">
+<h2>32. Contact Information</h2>
+<p>• General Support: [SUPPORT_EMAIL — Placeholder Pending Developer Confirmation]</p>
+<p>• Privacy &amp; Data Protection: [PRIVACY_EMAIL — Placeholder Pending Developer Confirmation]</p>
+<p>• Security &amp; Vulnerability Reports: [SECURITY_EMAIL — Placeholder Pending Developer Confirmation]</p>
+<p>• Website: [OFFICIAL_WEBSITE_URL — e.g., https://safeshield.example.com]</p>
+</section>
+<section class="card" id="effective_date">
+<h2>33. Effective Date and Last Updated Date</h2>
+<p>• Effective Date: November 29, 2026</p>
+<p>• Last Updated Date: November 29, 2026</p>
+</section>
+<section class="card" id="version">
+<h2>34. Policy Version</h2>
+<p>Document Version: 2.1 (Professional Compliance Draft — Pending Developer Entity Details &amp; Legal Counsel Review).</p>
+</section>
+  </main>
+  <footer>
+  <div class="inner">
+    <nav aria-label="Legal documents">
+      <a href="legal.html">Legal Hub</a>
+<a href="privacy-policy.html">Privacy Policy</a>
+<a href="terms-and-conditions.html">Terms and Conditions</a>
+<a href="vpn-disclosure.html">VPN Usage &amp; Network Filtering Disclosure</a>
+<a href="acceptable-use.html">Acceptable Use Policy</a>
+<a href="disclaimer.html">Content Filtering &amp; Protection Disclaimer</a>
+<a href="data-retention.html">Data Retention &amp; Deletion Policy</a>
+<a href="childrens-privacy.html">Children's Privacy &amp; Parental Consent Policy</a>
+<a href="third-party-services.html">Third-Party Services &amp; DNS Providers Disclosure</a>
+<a href="security-policy.html">Security &amp; Vulnerability Disclosure Policy</a>
+<a href="licenses.html">Open-Source Licenses</a>
+    </nav>
+    <p>Contact: [SUPPORT_EMAIL — Placeholder Pending Developer Confirmation] | Privacy: [PRIVACY_EMAIL — Placeholder Pending Developer Confirmation] | Grievance: [GRIEVANCE_EMAIL — Placeholder Pending Developer Confirmation]</p>
+    <p>SafeShield (com.safeshield.safeshield) — [LEGAL_ENTITY_NAME — Placeholder Pending Developer Confirmation]</p>
+  </div>
+</footer>
+</body>
+</html>

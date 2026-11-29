@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="safeshield_navy">#0B1220</color>
+    <color name="safeshield_blue">#2563EB</color>
+    <color name="safeshield_emerald">#10B981</color>
+    <color name="safeshield_soft_white">#F8FAFC</color>
+    <color name="safeshield_icon_bg">#0B1220</color>
+</resources>

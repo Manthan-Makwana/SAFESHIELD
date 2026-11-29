@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SafeShield — Data Retention &amp; Deletion Policy</title>
+  <style>:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0B1220;
+  --muted: #64748B;
+  --accent: #2563EB;
+  --ok: #10B981;
+  --border: #E2E8F0;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+}
+header {
+  background: #0B1220;
+  color: #F8FAFC;
+  padding: 20px 24px;
+}
+header .inner, main, footer .inner {
+  max-width: 920px;
+  margin: 0 auto;
+}
+header a { color: #93C5FD; text-decoration: none; font-weight: 600; }
+main { padding: 32px 24px 56px; }
+.meta {
+  display: inline-block;
+  background: #D1FAE5;
+  color: #064E3B;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+.toc, .card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 24px;
+  margin-bottom: 18px;
+}
+.toc ul { margin: 8px 0 0; padding-left: 20px; columns: 2; gap: 24px; }
+.toc a { color: var(--accent); text-decoration: none; }
+h1 { margin: 0 0 10px; font-size: 2rem; letter-spacing: -0.02em; }
+h2 { margin: 0 0 12px; font-size: 1.2rem; color: var(--accent); }
+p { margin: 0 0 10px; white-space: pre-line; }
+footer {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  padding: 24px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+footer nav { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-bottom: 12px; }
+footer a { color: var(--accent); text-decoration: none; }
+@media (max-width: 680px) { .toc ul { columns: 1; } }
+@media print {
+  header, footer, .toc { background: #fff; color: #000; border-color: #ccc; }
+  .card { break-inside: avoid; border: 1px solid #ddd; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="inner">
+      <a href="legal.html">SafeShield Legal Center</a>
+    </div>
+  </header>
+  <main>
+    <span class="meta">Version 2.1 • Effective November 29, 2026 • Updated November 29, 2026</span>
+    <h1>Data Retention &amp; Deletion Policy</h1>
+    <nav class="toc" aria-label="Table of contents">
+      <strong>Table of Contents</strong>
+      <ul><li><a href="#categories_periods">1. Retained Categories &amp; Actual Retention Periods</a></li>
+<li><a href="#deletion_export_backups">2. Deletion Procedures, Backups &amp; Export</a></li></ul>
+    </nav>
+    <section class="card" id="categories_periods">
+<h2>1. Retained Categories &amp; Actual Retention Periods</h2>
+<p>SafeShield stores zero user browsing data on developer servers. On your device:</p>
+<p>• In-Memory DNS Cache (DnsCache): Ephemeral RAM only, 30–3,600 seconds TTL (max 2,048 entries), cleared immediately on rule change or VPN stop.</p>
+<p>• Aggregate Daily Category Counts &amp; VPN Session Durations (safeshield_native.db): Retained for your configured retention period—7, 30 (default), or 90 days—and pruned automatically when retention settings update.</p>
+<p>• Detailed Blocked Domain Events (blocked_events): Disabled by default. When enabled, capped at 2,500 most recent entries and pruned per your 7/30/90-day retention setting.</p>
+<p>• Settings, Custom Rules, Focus Schedules, False-Positive Reports &amp; Consent Records (safeshield_app.db): Retained locally until edited, reset, or uninstalled.</p>
+<p>• Downloaded APK Cache (cacheDir/updates/): Cleared before each new update download.</p>
+</section>
+<section class="card" id="deletion_export_backups">
+<h2>2. Deletion Procedures, Backups &amp; Export</h2>
+<p>• User-Initiated Deletion: Tap Settings → Privacy → Clear Activity History to delete all daily counters, VPN session records, and detailed event logs immediately.</p>
+<p>• Backups Disabled: AndroidManifest.xml sets android:allowBackup=&quot;false&quot; and android:fullBackupContent=&quot;false&quot;, preventing automatic Android cloud/ADB backup retention of your local databases.</p>
+<p>• Uninstall Behavior: Uninstalling SafeShield causes Android to remove the entire private app storage directory.</p>
+<p>• Export Options: Export your configuration &amp; summary JSON (Settings → Privacy → Export Personal Data) or export custom blocklist/allowlist rules via Android's Storage Access Framework.</p>
+<p>• Legal Exceptions: Because SafeShield stores no server-side user logs, developers hold no user logs subject to legal retention.</p>
+</section>
+  </main>
+  <footer>
+  <div class="inner">
+    <nav aria-label="Legal documents">
+      <a href="legal.html">Legal Hub</a>
+<a href="privacy-policy.html">Privacy Policy</a>
+<a href="terms-and-conditions.html">Terms and Conditions</a>
+<a href="vpn-disclosure.html">VPN Usage &amp; Network Filtering Disclosure</a>
+<a href="acceptable-use.html">Acceptable Use Policy</a>
+<a href="disclaimer.html">Content Filtering &amp; Protection Disclaimer</a>
+<a href="data-retention.html">Data Retention &amp; Deletion Policy</a>
+<a href="childrens-privacy.html">Children's Privacy &amp; Parental Consent Policy</a>
+<a href="third-party-services.html">Third-Party Services &amp; DNS Providers Disclosure</a>
+<a href="security-policy.html">Security &amp; Vulnerability Disclosure Policy</a>
+<a href="licenses.html">Open-Source Licenses</a>
+    </nav>
+    <p>Contact: [SUPPORT_EMAIL — Placeholder Pending Developer Confirmation] | Privacy: [PRIVACY_EMAIL — Placeholder Pending Developer Confirmation] | Grievance: [GRIEVANCE_EMAIL — Placeholder Pending Developer Confirmation]</p>
+    <p>SafeShield (com.safeshield.safeshield) — [LEGAL_ENTITY_NAME — Placeholder Pending Developer Confirmation]</p>
+  </div>
+</footer>
+</body>
+</html>

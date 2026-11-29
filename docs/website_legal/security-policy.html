@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SafeShield — Security &amp; Vulnerability Disclosure Policy</title>
+  <style>:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0B1220;
+  --muted: #64748B;
+  --accent: #2563EB;
+  --ok: #10B981;
+  --border: #E2E8F0;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+}
+header {
+  background: #0B1220;
+  color: #F8FAFC;
+  padding: 20px 24px;
+}
+header .inner, main, footer .inner {
+  max-width: 920px;
+  margin: 0 auto;
+}
+header a { color: #93C5FD; text-decoration: none; font-weight: 600; }
+main { padding: 32px 24px 56px; }
+.meta {
+  display: inline-block;
+  background: #D1FAE5;
+  color: #064E3B;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+.toc, .card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 24px;
+  margin-bottom: 18px;
+}
+.toc ul { margin: 8px 0 0; padding-left: 20px; columns: 2; gap: 24px; }
+.toc a { color: var(--accent); text-decoration: none; }
+h1 { margin: 0 0 10px; font-size: 2rem; letter-spacing: -0.02em; }
+h2 { margin: 0 0 12px; font-size: 1.2rem; color: var(--accent); }
+p { margin: 0 0 10px; white-space: pre-line; }
+footer {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  padding: 24px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+footer nav { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-bottom: 12px; }
+footer a { color: var(--accent); text-decoration: none; }
+@media (max-width: 680px) { .toc ul { columns: 1; } }
+@media print {
+  header, footer, .toc { background: #fff; color: #000; border-color: #ccc; }
+  .card { break-inside: avoid; border: 1px solid #ddd; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="inner">
+      <a href="legal.html">SafeShield Legal Center</a>
+    </div>
+  </header>
+  <main>
+    <span class="meta">Version 2.1 • Effective November 29, 2026 • Updated November 29, 2026</span>
+    <h1>Security &amp; Vulnerability Disclosure Policy</h1>
+    <nav class="toc" aria-label="Table of contents">
+      <strong>Table of Contents</strong>
+      <ul><li><a href="#implemented_controls">1. Verified Technical Safeguards</a></li>
+<li><a href="#reporting">2. Responsible Vulnerability Reporting &amp; Prohibited Testing</a></li></ul>
+    </nav>
+    <section class="card" id="implemented_controls">
+<h2>1. Verified Technical Safeguards</h2>
+<p>• Strict Mode PINs: PBKDF2WithHmacSHA256 (120,000 iterations), 16-byte SecureRandom salt, constant-time verification, sealed with AndroidKeyStore AES-256-GCM.</p>
+<p>• Transport Security: Cleartext HTTP disabled via network_security_config.xml; HTTPS-only blocklist and app-update fetches.</p>
+<p>• Update Integrity: Gzipped blocklists validated with CRC32 + atomic rollback; APK updates validated with SHA-256 + matching signing certificate.</p>
+<p>• No Unverified Claims: SafeShield does not claim third-party security certifications or independent formal audits unless expressly obtained and published.</p>
+</section>
+<section class="card" id="reporting">
+<h2>2. Responsible Vulnerability Reporting &amp; Prohibited Testing</h2>
+<p>• Contact: Report security vulnerabilities privately to [SECURITY_EMAIL — Placeholder Pending Developer Confirmation] with clear reproduction steps and affected version.</p>
+<p>• Scope: SafeShield Android app (com.safeshield.safeshield), DNS/IP packet parsers, MethodChannel bridge, and legal web pages.</p>
+<p>• Prohibited Activities: Do not test against third-party DNS providers or GitHub servers, do not perform denial-of-service attacks, and do not access data belonging to other users.</p>
+<p>• Note: SafeShield does not currently offer a paid bug bounty program or guaranteed SLA response timeline, though all good-faith reports are reviewed seriously.</p>
+</section>
+  </main>
+  <footer>
+  <div class="inner">
+    <nav aria-label="Legal documents">
+      <a href="legal.html">Legal Hub</a>
+<a href="privacy-policy.html">Privacy Policy</a>
+<a href="terms-and-conditions.html">Terms and Conditions</a>
+<a href="vpn-disclosure.html">VPN Usage &amp; Network Filtering Disclosure</a>
+<a href="acceptable-use.html">Acceptable Use Policy</a>
+<a href="disclaimer.html">Content Filtering &amp; Protection Disclaimer</a>
+<a href="data-retention.html">Data Retention &amp; Deletion Policy</a>
+<a href="childrens-privacy.html">Children's Privacy &amp; Parental Consent Policy</a>
+<a href="third-party-services.html">Third-Party Services &amp; DNS Providers Disclosure</a>
+<a href="security-policy.html">Security &amp; Vulnerability Disclosure Policy</a>
+<a href="licenses.html">Open-Source Licenses</a>
+    </nav>
+    <p>Contact: [SUPPORT_EMAIL — Placeholder Pending Developer Confirmation] | Privacy: [PRIVACY_EMAIL — Placeholder Pending Developer Confirmation] | Grievance: [GRIEVANCE_EMAIL — Placeholder Pending Developer Confirmation]</p>
+    <p>SafeShield (com.safeshield.safeshield) — [LEGAL_ENTITY_NAME — Placeholder Pending Developer Confirmation]</p>
+  </div>
+</footer>
+</body>
+</html>

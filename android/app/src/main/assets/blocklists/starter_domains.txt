@@ -1,0 +1,107 @@
+# SafeShield Built-in Baseline Domain Rules
+# Works completely offline on first install; augmented by HTTPS blocklist updates.
+# Synthetic test domains (.test / example fixtures) + well-known category indicators.
+
+# category: adult_porn
+adult-test.safeshield.test
+pornhub.com
+xvideos.com
+xnxx.com
+xhamster.com
+redtube.com
+youporn.com
+chaturbate.com
+onlyfans.com
+
+# category: explicit_content
+explicit-test.safeshield.test
+nsfw-test.safeshield.test
+rule34.xxx
+e621.net
+
+# category: adult_ads
+adultads-test.safeshield.test
+exoclick.com
+juicyads.com
+trafficjunky.net
+ero-advertising.com
+
+# category: gambling
+gambling-test.safeshield.test
+bet365.com
+draftkings.com
+fanduel.com
+pokerstars.com
+888casino.com
+bovada.lv
+stake.com
+
+# category: malware
+malware-test.safeshield.test
+eicar-test.safeshield.test
+testsafebrowsing.appspot.com
+
+# category: phishing
+phishing-test.safeshield.test
+login-verify-test.safeshield.test
+
+# category: scams
+scam-test.safeshield.test
+prize-claim-test.safeshield.test
+
+# category: piracy
+piracy-test.safeshield.test
+thepiratebay.org
+1337x.to
+yts.mx
+
+# category: harmful_downloads
+harmful-dl-test.safeshield.test
+
+# category: social_media
+social-test.safeshield.test
+facebook.com
+instagram.com
+tiktok.com
+snapchat.com
+reddit.com
+x.com
+twitter.com
+
+# category: gaming
+gaming-test.safeshield.test
+roblox.com
+epicgames.com
+steampowered.com
+twitch.tv
+
+# category: dating
+dating-test.safeshield.test
+tinder.com
+bumble.com
+hinge.co
+okcupid.com
+
+# category: ads
+ads-test.safeshield.test
+doubleclick.net
+googlesyndication.com
+googleadservices.com
+adservice.google.com
+taboola.com
+outbrain.com
+
+# category: trackers
+tracker-test.safeshield.test
+google-analytics.com
+scorecardresearch.com
+mixpanel.com
+segment.io
+branch.io
+appsflyer.com
+
+# category: distractions
+distraction-test.safeshield.test
+9gag.com
+buzzfeed.com
+boredpanda.com
